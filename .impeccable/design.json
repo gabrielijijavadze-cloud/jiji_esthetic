@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T08:13:33-08:00",
+  "title": "Design System: ჯიჯი ესთეტიკი",
+  "extensions": {
+    "colorMeta": {
+      "wine": {
+        "role": "primary",
+        "displayName": "Wine",
+        "canonical": "#5b1730",
+        "tonalRamp": ["#260b16", "#35101e", "#471125", "#5b1730", "#76384f", "#986b7c", "#b8a0a7", "#ddd2d6"]
+      },
+      "wine-deep": {
+        "role": "primary-hover",
+        "displayName": "Wine Deep",
+        "canonical": "#471125",
+        "tonalRamp": ["#1d080f", "#2d0c18", "#471125", "#5b1730", "#76384f", "#986b7c", "#b8a0a7", "#ddd2d6"]
+      },
+      "blush": {
+        "role": "selection",
+        "displayName": "Blush",
+        "canonical": "#f1dde3",
+        "tonalRamp": ["#5b1730", "#76384f", "#986b7c", "#b8a0a7", "#ccb6bd", "#dcc4cc", "#ecdae0", "#f7edf1"]
+      },
+      "blush-hover": {
+        "role": "neutral-hover",
+        "displayName": "Blush Hover",
+        "canonical": "#ebe5e8",
+        "tonalRamp": ["#5c5257", "#75686d", "#8f8287", "#a99da1", "#c1b8bc", "#d0c7cb", "#e5dfe2", "#f7f4f5"]
+      },
+      "paper": {
+        "role": "surface",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#5c5257", "#75686d", "#8f8287", "#a99da1", "#c1b8bc", "#d7d1d3", "#ece8ea", "#ffffff"]
+      },
+      "canvas": {
+        "role": "page",
+        "displayName": "Canvas",
+        "canonical": "#f4f2f3",
+        "tonalRamp": ["#5c5257", "#75686d", "#8f8287", "#a99da1", "#c1b8bc", "#d7d1d3", "#e8e4e6", "#f4f2f3"]
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Ink",
+        "canonical": "#221a1e",
+        "tonalRamp": ["#0c090a", "#151012", "#221a1e", "#3d3237", "#5c5257", "#80747a", "#a99ea3", "#d9d3d5"]
+      },
+      "ink-secondary": {
+        "role": "secondary-text",
+        "displayName": "Ink Secondary",
+        "canonical": "#6d6268",
+        "tonalRamp": ["#2d2729", "#493f44", "#6d6268", "#80747a", "#9b9095", "#b7afb2", "#d4ced0", "#f1edef"]
+      },
+      "ink-muted": {
+        "role": "muted-text",
+        "displayName": "Ink Muted",
+        "canonical": "#5c5257",
+        "tonalRamp": ["#281f22", "#3d3437", "#5c5257", "#75686d", "#94878c", "#b1a7aa", "#cec7c9", "#eeeaea"]
+      },
+      "border": {
+        "role": "border",
+        "displayName": "Border",
+        "canonical": "#d8d0d4",
+        "tonalRamp": ["#5c5257", "#75686d", "#8f8287", "#a99da1", "#c1b8bc", "#d1c8cc", "#dfd7da", "#ede8ea"]
+      },
+      "border-strong": {
+        "role": "control-border",
+        "displayName": "Border Strong",
+        "canonical": "#b9adb3",
+        "tonalRamp": ["#5c5257", "#75686d", "#8f8287", "#a99da1", "#b9adb3", "#cfc5c9", "#dfd7da", "#eee9eb"]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#b3261e",
+        "tonalRamp": ["#3b0b08", "#65130f", "#8a1d16", "#b3261e", "#c74b43", "#dc7770", "#edaaa5", "#f7d6d3"]
+      },
+      "dark-canvas": {
+        "role": "dark-page",
+        "displayName": "Dark Canvas",
+        "canonical": "#17111a",
+        "tonalRamp": ["#09070a", "#100c12", "#17111a", "#211822", "#302630", "#4b3d49", "#776b73", "#a89fa4"]
+      },
+      "dark-surface": {
+        "role": "dark-surface",
+        "displayName": "Dark Surface",
+        "canonical": "#211822",
+        "tonalRamp": ["#0d0a0d", "#17111a", "#211822", "#302630", "#4b3d49", "#776b73", "#a89fa4", "#d1cbd0"]
+      },
+      "dark-surface-secondary": {
+        "role": "dark-border-selection",
+        "displayName": "Dark Surface Secondary",
+        "canonical": "#3a2d3a",
+        "tonalRamp": ["#100d10", "#211822", "#3a2d3a", "#4b3d49", "#625362", "#806f7d", "#a99da4", "#d1cbd0"]
+      },
+      "dark-surface-hover": {
+        "role": "dark-hover",
+        "displayName": "Dark Surface Hover",
+        "canonical": "#2e2230",
+        "tonalRamp": ["#100d10", "#1d1720", "#2e2230", "#4b3d49", "#625362", "#806f7d", "#a99da4", "#d1cbd0"]
+      },
+      "dark-text": {
+        "role": "dark-text",
+        "displayName": "Dark Text",
+        "canonical": "#f1e8ec",
+        "tonalRamp": ["#806f7d", "#9b8c95", "#b3a3ab", "#c7bac1", "#d9ced4", "#e5dbe0", "#f1e8ec", "#fbf7f9"]
+      },
+      "dark-text-muted": {
+        "role": "dark-muted-text",
+        "displayName": "Dark Text Muted",
+        "canonical": "#b3a3ab",
+        "tonalRamp": ["#806f7d", "#94858d", "#a99aa2", "#b3a3ab", "#c7bac1", "#d9ced4", "#e5dbe0", "#f1e8ec"]
+      },
+      "dark-border": {
+        "role": "dark-control-border",
+        "displayName": "Dark Border",
+        "canonical": "#806d78",
+        "tonalRamp": ["#211822", "#302630", "#4b3d49", "#625362", "#806d78", "#9b8792", "#bbaeb5", "#ddd4d8"]
+      },
+      "dark-accent": {
+        "role": "dark-primary",
+        "displayName": "Dark Accent",
+        "canonical": "#d98aa4",
+        "tonalRamp": ["#3a2d3a", "#5b1730", "#76384f", "#986b7c", "#b98a9c", "#d98aa4", "#e6a3b8", "#f3ced9"]
+      },
+      "dark-accent-hover": {
+        "role": "dark-primary-hover",
+        "displayName": "Dark Accent Hover",
+        "canonical": "#e6a3b8",
+        "tonalRamp": ["#76384f", "#986b7c", "#b98a9c", "#d98aa4", "#e6a3b8", "#edbac8", "#f3ced9", "#faeaf0"]
+      },
+      "dark-error": {
+        "role": "dark-error",
+        "displayName": "Dark Error",
+        "canonical": "#ff8a80",
+        "tonalRamp": ["#65130f", "#8a1d16", "#b3261e", "#c74b43", "#dc7770", "#edaaa5", "#ff8a80", "#ffd4d0"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main hero headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step and compact title roles."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Serif-emphasized prices and numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and form controls."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and legends."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Captions, metadata, and footer navigation."
+      }
+    },
+    "shadows": [
+      {
+        "name": "summary-light",
+        "value": "0 -8px 24px rgba(34, 26, 30, 0.12)",
+        "purpose": "Light mobile summary bar, anchored to the bottom."
+      },
+      {
+        "name": "summary-dark",
+        "value": "0 -8px 24px rgba(0, 0, 0, 0.25)",
+        "purpose": "Dark mobile summary bar, anchored to the bottom."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rise-fade",
+        "value": "450ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Reveal and entrance transitions."
+      },
+      {
+        "name": "theme-color",
+        "value": "180ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Theme-ready color, background, and border transitions."
+      },
+      {
+        "name": "control",
+        "value": "150ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Field and slot border, background, and text transitions."
+      },
+      {
+        "name": "press",
+        "value": "120ms cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Active scale feedback using transform scale(0.97)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "679px",
+        "purpose": "Single-column mobile layouts and 20px container padding."
+      },
+      {
+        "name": "tablet-min",
+        "value": "680px",
+        "purpose": "Tablet two-column layout range begins."
+      },
+      {
+        "name": "mobile-menu-max",
+        "value": "860px",
+        "purpose": "Mobile menu, one-column main layout, and summary bar activation."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Desktop navigation and the mobile menu trigger.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-logo\" href=\"#prices\">ჯიჯი ესთეტიკი</a><nav><a class=\"ds-nav-link\" href=\"#prices\">ფასები</a><a class=\"ds-nav-link\" href=\"#booking\">ჩაწერა</a></nav><button class=\"ds-menu-button\" type=\"button\">მენიუ</button></header>",
+      "css": ".ds-header { min-height:64px; display:flex; align-items:center; justify-content:flex-end; gap:28px; padding:0 24px; background:#f4f2f3; border-bottom:1px solid #d8d0d4; }.ds-nav-link { display:inline-flex; align-items:center; min-height:44px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; font-weight:500; color:#221a1e; text-decoration:none; }.ds-nav-link:hover { color:#5b1730; text-decoration:underline; text-underline-offset:6px; }.ds-nav-link:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-nav-link:active { color:#471125; }.ds-menu-button { display:none; min-width:44px; min-height:44px; padding:8px 12px; border:0; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-weight:500; color:#221a1e; background:none; cursor:pointer; }.ds-menu-button:hover { background:#ebe5e8; }.ds-menu-button:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-menu-button:active { background:#f1dde3; }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Light-mode theme control.",
+      "html": "<button class=\"ds-theme-toggle\" type=\"button\" aria-pressed=\"false\">ღამის რეჟიმი</button>",
+      "css": ".ds-theme-toggle { min-width:52px; min-height:44px; padding:8px 10px; border:1px solid #d8d0d4; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; font-weight:700; color:#5b1730; background:#f1dde3; cursor:pointer; }.ds-theme-toggle:hover { background:#ebe5e8; }.ds-theme-toggle:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-theme-toggle:active { background:#d8d0d4; }"
+    },
+    {
+      "name": "Price Row",
+      "kind": "button",
+      "refersTo": "price-row-selected",
+      "description": "Selectable grouped service and price row.",
+      "html": "<button class=\"ds-price-row\" type=\"button\" aria-pressed=\"true\"><span>მთლიანი სხეული, ყველა ზონა + სახე</span><span class=\"ds-price-leader\" aria-hidden=\"true\"></span><strong>85 ₾</strong></button>",
+      "css": ".ds-price-row { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(8px,1fr) max-content; align-items:center; gap:10px; width:100%; min-height:56px; padding:12px 8px; border:0; border-bottom:1px solid #d8d0d4; font-family:\"Noto Sans Georgian\",sans-serif; font-size:18px; text-align:left; color:#221a1e; background:#f1dde3; cursor:pointer; transition:background-color 160ms cubic-bezier(0.2,0.7,0.2,1),transform 140ms cubic-bezier(0.2,0.7,0.2,1); }.ds-price-row strong { font-family:\"Noto Serif Georgian\",serif; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; color:#5b1730; }.ds-price-leader { border-bottom:2px dotted #b9adb3; }.ds-price-row:hover { background:#f1dde3; }.ds-price-row:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-price-row:active { transform:scale(0.97); }"
+    },
+    {
+      "name": "Booking Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Public local booking form card.",
+      "html": "<form class=\"ds-card\"><h2>ჩაწერა</h2><label class=\"ds-field\">სახელი<input class=\"ds-input\" name=\"name\" required /></label></form>",
+      "css": ".ds-card { display:grid; gap:16px; max-width:400px; padding:28px; color:#221a1e; background:#ffffff; border:1px solid #d8d0d4; border-radius:6px; }.ds-card h2 { margin:0; font-family:\"Noto Sans Georgian\",sans-serif; font-size:24px; line-height:1.15; }.ds-field { display:grid; gap:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:15px; font-weight:500; }.ds-input { width:100%; min-height:44px; padding:10px 12px; border:1px solid #b9adb3; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; color:#221a1e; background:#ffffff; }.ds-card:hover { border-color:#b9adb3; }.ds-card:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-card:focus-within { border-color:#5b1730; }.ds-card:active { border-color:#471125; }.ds-input:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Name, phone, date, and select-style text field primitive.",
+      "html": "<label class=\"ds-label\">ტელეფონი<input class=\"ds-input-control\" type=\"tel\" placeholder=\"5XX XX XX XX\" /></label>",
+      "css": ".ds-label { display:grid; gap:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:15px; font-weight:500; color:#221a1e; }.ds-input-control { width:100%; min-height:44px; padding:10px 12px; border:1px solid #b9adb3; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; color:#221a1e; background:#ffffff; }.ds-input-control:hover { border-color:#5b1730; }.ds-input-control:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-input-control:active { background:#ebe5e8; }.ds-input-control[aria-invalid=\"true\"] { border-color:#b3261e; }"
+    },
+    {
+      "name": "Time Slot",
+      "kind": "custom",
+      "refersTo": "slot",
+      "description": "Selected, available, and disabled time selection.",
+      "html": "<div class=\"ds-slots\"><button class=\"ds-slot ds-slot-selected\" type=\"button\" aria-pressed=\"true\">10:00</button><button class=\"ds-slot\" type=\"button\" aria-pressed=\"false\">11:00</button><button class=\"ds-slot\" type=\"button\" disabled>12:00</button></div>",
+      "css": ".ds-slots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }.ds-slot { min-height:44px; padding:10px 4px; border:1px solid #b9adb3; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-variant-numeric:tabular-nums; color:#221a1e; background:#ffffff; cursor:pointer; }.ds-slot-selected { color:#ffffff; background:#5b1730; border-color:#5b1730; }.ds-slot:not(:disabled):hover { border-color:#5b1730; }.ds-slot:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-slot:not(:disabled):active { transform:scale(0.97); }.ds-slot:disabled { color:#5c5257; background:#ebe5e8; border-color:#d8d0d4; text-decoration:line-through; cursor:not-allowed; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary booking action.",
+      "html": "<button class=\"ds-button-primary\" type=\"submit\">მოთხოვნის გაგზავნა</button>",
+      "css": ".ds-button-primary { min-height:48px; padding:14px 20px; border:0; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; font-weight:700; color:#ffffff; background:#5b1730; cursor:pointer; transition:background-color 160ms cubic-bezier(0.2,0.7,0.2,1),transform 120ms cubic-bezier(0.2,0.7,0.2,1),opacity 150ms cubic-bezier(0.2,0.7,0.2,1); }.ds-button-primary:hover { background:#471125; }.ds-button-primary:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-button-primary:active { transform:scale(0.97); }.ds-button-primary:disabled { opacity:0.7; cursor:wait; }"
+    },
+    {
+      "name": "Photo Placeholder",
+      "kind": "card",
+      "refersTo": "photo-placeholder",
+      "description": "Explicit TODO placeholder for missing real images.",
+      "html": "<div class=\"ds-photo-placeholder\"><span class=\"ds-placeholder-title\">TODO: სალონის რეალური ფოტო</span><span class=\"ds-placeholder-meta\">ფოტო ჯერ არ არის დამატებული</span></div>",
+      "css": ".ds-photo-placeholder { display:flex; flex-direction:column; justify-content:center; gap:6px; width:100%; aspect-ratio:3/2; padding:20px; background:#ebe5e8; border:1px solid #d8d0d4; border-radius:6px; }.ds-placeholder-title { font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; font-weight:700; color:#221a1e; }.ds-placeholder-meta { font-family:\"Noto Sans Georgian\",sans-serif; font-size:14px; color:#5c5257; }.ds-photo-placeholder:hover { background:#f1dde3; }.ds-photo-placeholder:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-photo-placeholder:active { border-color:#5b1730; }"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "refersTo": "faq",
+      "description": "Native expandable FAQ row.",
+      "html": "<details class=\"ds-faq\"><summary>როდის მუშაობთ?</summary><p>TODO: დაამატე სალონის დადასტურებული სამუშაო საათები.</p></details>",
+      "css": ".ds-faq { border-bottom:1px solid #d8d0d4; }.ds-faq summary { min-height:56px; padding:14px 4px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; font-weight:700; color:#221a1e; cursor:pointer; }.ds-faq p { margin:0; padding:0 4px 16px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; line-height:1.6; color:#6d6268; }.ds-faq summary:hover { color:#5b1730; }.ds-faq summary:focus-visible { outline:2px solid #5b1730; outline-offset:3px; }.ds-faq summary:active { background:#ebe5e8; }"
+    },
+    {
+      "name": "Mobile Summary Bar",
+      "kind": "custom",
+      "refersTo": "summary",
+      "description": "Fixed bottom selected-service summary shown below 860px.",
+      "html": "<aside class=\"ds-summary\"><div class=\"ds-summary-copy\"><span>მთლიანი სხეული, ყველა ზონა + სახე</span><strong>85 ₾</strong></div><a class=\"ds-summary-button\" href=\"#booking\">ჩაწერა</a></aside>",
+      "css": ".ds-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; background:#ffffff; border-top:1px solid #d8d0d4; box-shadow:0 -8px 24px rgba(34,26,30,0.12); }.ds-summary-copy { display:grid; min-width:0; gap:2px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:13px; color:#221a1e; }.ds-summary-copy strong { font-variant-numeric:tabular-nums; color:#5b1730; }.ds-summary-button { flex:0 0 auto; min-width:96px; min-height:48px; padding:14px 20px; border:0; border-radius:6px; font-family:\"Noto Sans Georgian\",sans-serif; font-size:16px; font-weight:700; color:#ffffff; background:#5b1730; cursor:pointer; }.ds-summary-button:hover { background:#471125; }.ds-summary-button:focus-visible { outline:2px solid #5b1730; outline-offset:2px; }.ds-summary-button:active { transform:scale(0.97); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "ფასების პირველი ინდექსი",
+    "overview": "The system is warm, clear, and exact. It treats the confirmed grouped price list as the primary point of orientation, while restrained wine and blush tones signal action without promising an outcome or adding fictional salon facts. The North Star is \"ფასების პირველი ინდექსი\": a visitor should identify the requested service and exact price before any decorative or explanatory material takes priority.\n\nThe voice is `თბილი, მკაფიო და ზუსტი; არასოდეს დაპირებითი.` Copy stays plain and Georgian, with neutral TODO placeholders wherever facts or assets are missing. The system rejects `გამოგონილ ფოტოებს, შედეგების დაპირებებს და დაუდასტურებელ სალონის ფაქტებს.` Real evidence and confirmed prices come first; local form behavior does not imply that a request was sent.",
+    "keyCharacteristics": [
+      "Warm wine-and-blush hierarchy with a restrained, flat light surface.",
+      "Georgian Noto typography for interface copy and Noto Serif Georgian for numerical and editorial emphasis.",
+      "Fine dividers, compact touch targets, and a clear selected state instead of heavy decoration.",
+      "Responsive but stable layouts that keep the price index and public booking action close together."
+    ],
+    "rules": [
+      {
+        "name": "The Evidence Before Accent Rule",
+        "body": "Wine and blush guide attention, but only after confirmed names and prices establish the content.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Theme Rule",
+        "body": "Both themes use the same hierarchy: neutral surface, primary accent, strong selected state, and a contrast-safe focus ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Price Rule",
+        "body": "Tabular numerals keep price and slot values stable where the existing classes apply `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border First Rule",
+        "body": "Separate cards and sections with existing border colors before considering shadow or elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do lead with confirmed procedure names and session prices in the grouped index.",
+      "Do use #5b1730, #f1dde3, #f4f2f3, and #221a1e for the established light hierarchy.",
+      "Do preserve 44px or larger touch targets for navigation, fields, slots, and actions.",
+      "Do use 2px visible focus outlines with 2px offset and the theme accent color.",
+      "Do state TODO explicitly for missing photos, contact details, working hours, FAQ facts, and treatment method.",
+      "Do keep the public booking form local: submitted data does not leave the page."
+    ],
+    "donts": [
+      "Don't invent or substitute photos, salon facts, treatment methods, results, reviews, certificates, or claims.",
+      "Don't use shadows, radii, gradients, or colors outside the observed values in this system.",
+      "Don't promise that a booking was sent; the public form does not send data or confirm a request."
+    ]
+  }
+}

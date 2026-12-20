@@ -5,8 +5,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  color-scheme: light;
   /* ტელეფონზე შეხებისას ნაგულისხმევი ნაცრისფერი ციმციმის მოშორება */
   -webkit-tap-highlight-color: transparent;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -16,6 +21,11 @@ body {
   line-height: 1.6;
   color: #221a1e;
   background: #f4f2f3;
+}
+
+html.dark body {
+  color: #f1e8ec;
+  background: #17111a;
 }
 
 a {
@@ -44,8 +54,8 @@ h3 {
 }
 
 h1 {
-  margin-bottom: 20px;
-  font-size: clamp(34px, 5.4vw, 76px);
+  margin-bottom: 16px;
+  font-size: clamp(34px, 4.8vw, 68px);
   line-height: 1.06;
 }
 
@@ -55,7 +65,7 @@ h2 {
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -68,6 +78,13 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+html.dark a:focus-visible,
+html.dark button:focus-visible,
+html.dark input:focus-visible,
+html.dark select:focus-visible {
+  outline-color: #d98aa4;
+}
+
 /* ---------- HEADER ---------- */
 .header {
   position: sticky;
@@ -75,6 +92,7 @@ select:focus-visible {
   z-index: 10;
   background: #f4f2f3;
   border-bottom: 1px solid #d8d0d4;
+  animation: riseFade 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 .header-inner {
@@ -87,11 +105,24 @@ select:focus-visible {
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: 44px;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #5b1730;
+}
+
+.logo img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.logo span {
+  white-space: nowrap;
 }
 
 .nav {
@@ -121,26 +152,224 @@ select:focus-visible {
   cursor: pointer;
 }
 
+html.dark .header {
+  background: #17111a;
+  border-color: #3a2d3a;
+}
+
+html.dark .logo {
+  color: #d98aa4;
+}
+
+html.dark .menu-btn {
+  color: #f1e8ec;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-control {
+  position: relative;
+}
+
+.theme-toggle {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #5b1730;
+  background: #f1dde3;
+  border: 1px solid #d8d0d4;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-status {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: min(280px, 80vw);
+  padding: 10px 12px;
+  color: #221a1e;
+  background: #ffffff;
+  border: 1px solid #d8d0d4;
+  font-size: 13px;
+}
+
+html.dark .theme-toggle {
+  color: #17111a;
+  background: #d98aa4;
+  border-color: #3a2d3a;
+}
+
+html.dark .theme-status {
+  color: #f1e8ec;
+  background: #211822;
+  border-color: #3a2d3a;
+}
+
+html.theme-ready body,
+html.theme-ready .header,
+html.theme-ready .nav,
+html.theme-ready .photo-placeholder,
+html.theme-ready .row,
+html.theme-ready .booking,
+html.theme-ready .booking input,
+html.theme-ready .booking select,
+html.theme-ready .slot,
+html.theme-ready .btn,
+html.theme-ready .footer,
+html.theme-ready .about-section,
+html.theme-ready .gallery-section,
+html.theme-ready .faq-section {
+  transition:
+    color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 /* ---------- ძირითადი განლაგება ---------- */
 .main {
-  padding: 64px 0 96px;
+  padding: 48px 0 96px;
 }
 
 .layout {
   display: grid;
   grid-template-columns: 1fr 400px;
-  gap: 72px;
+  gap: 64px;
   align-items: start;
 }
 
+.hero-head {
+  animation: riseFade 380ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
 .intro {
-  max-width: 48ch;
-  margin: 0 0 48px;
+  max-width: 52ch;
+  margin: 0 0 28px;
   font-size: 18px;
   color: #6d6268;
 }
 
+/* ---------- HERO ფოტო და პლეისჰოლდერი ---------- */
+.hero-media {
+  max-width: 560px;
+  margin: 0 0 40px;
+  animation: riseFade 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms backwards;
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 55%;
+  border-radius: 6px;
+  border: 1px solid #d8d0d4;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 20px;
+  background: #ebe5e8;
+  border: 1px solid #d8d0d4;
+  border-radius: 6px;
+}
+
+.hero-placeholder {
+  aspect-ratio: 3 / 2;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: -20px 0 42px;
+}
+
+.hero-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  text-align: center;
+}
+
+.contact-placeholder {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #5b1730;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.summary-bar {
+  display: none;
+}
+
+.placeholder-title {
+  font-weight: 700;
+  color: #221a1e;
+}
+
+.placeholder-meta {
+  font-size: 14px;
+  color: #5c5257;
+}
+
+html.dark .intro,
+html.dark .step p {
+  color: #b3a3ab;
+}
+
+html.dark .hero-media img {
+  border-color: #3a2d3a;
+  filter: brightness(0.92);
+}
+
+html.dark .photo-placeholder {
+  color: #f1e8ec;
+  background: #211822;
+  border-color: #3a2d3a;
+}
+
+html.dark .placeholder-title {
+  color: #f1e8ec;
+}
+
+html.dark .placeholder-meta {
+  color: #b3a3ab;
+}
+
+html.dark .contact-placeholder {
+  color: #d98aa4;
+}
+
 /* ---------- ფასების სია ---------- */
+.price-group {
+  margin-top: 26px;
+}
+
+.price-group h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
 .prices {
   max-width: 560px;
   margin: 0;
@@ -148,13 +377,18 @@ select:focus-visible {
   list-style: none;
 }
 
+.price-item {
+  animation: riseFade 380ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
 .row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(8px, 1fr) max-content;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  min-height: 48px;
-  padding: 14px 12px;
+  min-height: 56px;
+  padding: 12px 8px;
   font: inherit;
   font-size: 18px;
   text-align: left;
@@ -169,20 +403,39 @@ select:focus-visible {
 }
 
 .row:active {
-  transform: scale(0.99);
+  transform: scale(0.97);
 }
 
 .row.on {
   background: #f1dde3;
 }
 
-.row.on span:first-child {
+.row-label {
+  min-width: 0;
+}
+
+.row-name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.row-includes {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5c5257;
+}
+
+.row.on .row-name {
   font-weight: 700;
 }
 
 .leader {
   flex: 1;
   border-bottom: 2px dotted #b9adb3;
+  transform-origin: left center;
+  animation: drawLeader 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 .row strong {
@@ -191,6 +444,31 @@ select:focus-visible {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: #5b1730;
+}
+
+html.dark .price-group h3 {
+  color: #f1e8ec;
+}
+
+html.dark .row {
+  color: #f1e8ec;
+  border-color: #3a2d3a;
+}
+
+html.dark .row.on {
+  background: #3a2d3a;
+}
+
+html.dark .row-includes {
+  color: #b3a3ab;
+}
+
+html.dark .leader {
+  border-color: #806d78;
+}
+
+html.dark .row strong {
+  color: #d98aa4;
 }
 
 /* ---------- ჩაწერის ფორმა ---------- */
@@ -203,6 +481,7 @@ select:focus-visible {
   background: #ffffff;
   border: 1px solid #d8d0d4;
   border-radius: 6px;
+  animation: riseFade 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 260ms backwards;
 }
 
 .booking h2 {
@@ -228,19 +507,35 @@ select:focus-visible {
   background: #ffffff;
   border: 1px solid #b9adb3;
   border-radius: 6px;
-  transition: border-color 150ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    border-color 150ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.booking input[aria-invalid="true"],
+.booking select[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+/* ფასების სიიდან არჩევისას ფორმის ველის წამიერი გამოკვეთა */
+.booking select.field-flash {
+  animation: fieldFlash 620ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .field-hint {
   font-size: 13px;
   font-weight: 400;
-  color: #6d6268;
+  color: #5c5257;
 }
 
 .field-error {
   font-size: 14px;
   font-weight: 500;
   color: #b3261e;
+}
+
+.slot-error {
+  margin: 8px 0 0;
 }
 
 .booking fieldset {
@@ -307,12 +602,6 @@ select:focus-visible {
   border-radius: 6px;
 }
 
-.error {
-  margin: 0;
-  font-weight: 500;
-  color: #b3261e;
-}
-
 .btn {
   min-height: 48px;
   padding: 14px 20px;
@@ -325,11 +614,72 @@ select:focus-visible {
   cursor: pointer;
   transition:
     background-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 150ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.btn:active {
-  transform: scale(0.98);
+.btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+html.dark .booking {
+  color: #f1e8ec;
+  background: #211822;
+  border-color: #3a2d3a;
+}
+
+html.dark .booking input,
+html.dark .booking select {
+  color: #f1e8ec;
+  background: #17111a;
+  border-color: #806d78;
+}
+
+html.dark .booking input[aria-invalid="true"],
+html.dark .booking select[aria-invalid="true"] {
+  border-color: #ff8a80;
+}
+
+html.dark .field-hint {
+  color: #b3a3ab;
+}
+
+html.dark .field-error {
+  color: #ff8a80;
+}
+
+html.dark .slot {
+  color: #f1e8ec;
+  background: #211822;
+  border-color: #806d78;
+}
+
+html.dark .slot.on {
+  color: #17111a;
+  background: #d98aa4;
+  border-color: #d98aa4;
+}
+
+html.dark .slot:disabled {
+  color: #b3a3ab;
+  background: #3a2d3a;
+  border-color: #3a2d3a;
+}
+
+html.dark .slots-empty {
+  color: #b3a3ab;
+  background: #211822;
+  border-color: #3a2d3a;
+}
+
+html.dark .btn {
+  color: #17111a;
+  background: #d98aa4;
 }
 
 /* ---------- როგორ მუშაობს ჩაწერა ---------- */
@@ -373,6 +723,227 @@ select:focus-visible {
   margin: 0;
   max-width: 40ch;
   color: #6d6268;
+}
+
+html.dark .how-it-works {
+  border-color: #3a2d3a;
+}
+
+html.dark .step {
+  border-color: #d98aa4;
+}
+
+html.dark .step-num {
+  color: #d98aa4;
+}
+
+/* ---------- სალონი და ფოტოები ---------- */
+.about-section,
+.gallery-section,
+.faq-section {
+  margin-top: 96px;
+  padding: 64px 0;
+  border-top: 1px solid #d8d0d4;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.about-copy p,
+.gallery-note {
+  max-width: 52ch;
+  margin: 0;
+  color: #6d6268;
+}
+
+.about-photo {
+  max-width: 640px;
+  margin: 0;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.gallery-note {
+  margin-bottom: 24px;
+}
+
+.procedure-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.procedure-intro h2 {
+  margin-bottom: 8px;
+}
+
+.procedure-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.procedure-facts li {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  color: #5b1730;
+  background: #f1dde3;
+  border: 1px solid #d8d0d4;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.procedure-result {
+  margin: 0 0 24px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #5b1730;
+}
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.gallery-item {
+  min-width: 0;
+  margin: 0;
+}
+
+.gallery-wide {
+  grid-column: auto;
+}
+
+.gallery-normal {
+  grid-column: span 2;
+}
+
+.gallery-item:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.gallery-tall {
+  grid-column: auto;
+}
+
+.gallery-item img,
+.gallery-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+}
+
+.gallery-placeholder {
+  display: flex;
+}
+
+.gallery-item:nth-child(n + 3) img {
+  aspect-ratio: 1 / 3;
+  object-position: 50% 50%;
+}
+
+.gallery-section:not(.reveal-hidden) .gallery-item img {
+  animation: photoWipe 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.gallery-item figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #5c5257;
+}
+
+html.dark .about-section,
+html.dark .gallery-section,
+html.dark .faq-section {
+  border-color: #3a2d3a;
+}
+
+html.dark .about-copy p,
+html.dark .gallery-note {
+  color: #b3a3ab;
+}
+
+html.dark .about-photo img {
+  filter: brightness(0.92);
+}
+
+html.dark .gallery-item figcaption {
+  color: #b3a3ab;
+}
+
+html.dark .procedure-facts li {
+  color: #f1e8ec;
+  background: #3a2d3a;
+  border-color: #4a3948;
+}
+
+html.dark .procedure-result {
+  color: #d98aa4;
+}
+
+/* ---------- ხშირად დასმული კითხვები ---------- */
+.faq-list {
+  max-width: 760px;
+  border-top: 1px solid #d8d0d4;
+}
+
+.faq-item {
+  border-bottom: 1px solid #d8d0d4;
+}
+
+.faq-item summary {
+  min-height: 56px;
+  padding: 14px 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 0 4px 16px;
+  color: #6d6268;
+}
+
+.faq-item:focus-visible,
+.faq-item summary:focus-visible {
+  outline: 2px solid #5b1730;
+  outline-offset: 3px;
+}
+
+html.dark .faq-list,
+html.dark .faq-item {
+  border-color: #3a2d3a;
+}
+
+html.dark .faq-item p {
+  color: #b3a3ab;
+}
+
+html.dark .faq-item summary:focus-visible {
+  outline-color: #d98aa4;
 }
 
 /* ---------- სქროლზე გამოჩენა ---------- */
@@ -427,6 +998,115 @@ select:focus-visible {
   outline-color: #f1dde3;
 }
 
+/* ---------- საკონტაქტო ინფორმაცია ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr) auto;
+  align-items: start;
+  gap: 40px;
+}
+
+.contact-intro h2 {
+  margin-bottom: 20px;
+}
+
+.contact-intro p,
+.contact-links p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-links,
+.footer-nav {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-links a,
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-nav a {
+  font-size: 14px;
+}
+
+html.dark .footer {
+  color: #f1e8ec;
+  background: #211822;
+  border-top: 1px solid #3a2d3a;
+}
+
+html.dark .f-name,
+html.dark .phone {
+  color: #f1e8ec;
+}
+
+.footer .contact-intro h2 {
+  color: #ffffff;
+}
+
+html.dark .footer a:focus-visible {
+  outline-color: #d98aa4;
+}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes riseFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawLeader {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fieldFlash {
+  0% {
+    background-color: #f1dde3;
+    border-color: #5b1730;
+  }
+  100% {
+    background-color: #ffffff;
+    border-color: #b9adb3;
+  }
+}
+
+@keyframes photoWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes riseSummary {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ---------- მხოლოდ მაუსიანი მოწყობილობებისთვის (:hover არ ეწებება შეხებაზე) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .nav a:hover {
@@ -447,13 +1127,33 @@ select:focus-visible {
     border-color: #5b1730;
   }
 
-  .btn:hover {
+  .btn:not(:disabled):hover {
     background: #471125;
   }
 
   .phone:hover {
     text-decoration: underline;
     text-underline-offset: 6px;
+  }
+
+  html.dark .nav a:hover {
+    color: #d98aa4;
+  }
+
+  html.dark .row:hover {
+    background: #2e2230;
+  }
+
+  html.dark .row.on:hover {
+    background: #3a2d3a;
+  }
+
+  html.dark .slot:not(:disabled):hover {
+    border-color: #d98aa4;
+  }
+
+  html.dark .btn:not(:disabled):hover {
+    background: #e6a3b8;
   }
 }
 
@@ -482,6 +1182,11 @@ select:focus-visible {
       visibility 0s linear 200ms;
   }
 
+  html.dark .nav {
+    background: #17111a;
+    border-color: #3a2d3a;
+  }
+
   .nav.open {
     opacity: 1;
     transform: translateY(0);
@@ -499,13 +1204,21 @@ select:focus-visible {
     border-top: 1px solid #e4dde0;
   }
 
+  html.dark .nav a {
+    border-color: #3a2d3a;
+  }
+
   .main {
-    padding: 40px 0 64px;
+    padding: 32px 0 64px;
+  }
+
+  .hero-actions {
+    margin-top: -20px;
   }
 
   .layout {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 40px;
   }
 
   .booking {
@@ -526,12 +1239,177 @@ select:focus-visible {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .summary-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border-top: 1px solid #d8d0d4;
+    box-shadow: 0 -8px 24px rgba(34, 26, 30, 0.12);
+    animation: riseSummary 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .summary-bar-copy {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .summary-bar-copy span {
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .summary-bar-copy strong {
+    font-variant-numeric: tabular-nums;
+    color: #5b1730;
+  }
+
+  .summary-bar-button {
+    flex: 0 0 auto;
+    min-width: 96px;
+    text-align: center;
+  }
+
+  html.dark .summary-bar {
+    background: #211822;
+    border-color: #3a2d3a;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  html.dark .summary-bar-copy strong {
+    color: #d98aa4;
+  }
+}
+
+@media (min-width: 680px) and (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    gap: 28px;
+  }
+
+  .booking {
+    position: sticky;
+    top: 88px;
+    padding: 22px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 28px;
+  }
+
+  .gallery-layout {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .gallery-wide {
+    grid-column: auto;
+  }
+
+  .gallery-normal {
+    grid-column: auto;
+  }
+
+  .gallery-tall {
+    grid-column: auto;
+  }
+
+  .contact-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .footer-nav {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 679px) {
+  .logo {
+    gap: 6px;
+    font-size: 17px;
+  }
+
+  .logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .about-section,
+  .gallery-section,
+  .faq-section {
+    margin-top: 64px;
+    padding: 44px 0;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .gallery-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gallery-item:nth-child(n) {
+    grid-column: 1;
+  }
+
+  .gallery-wide,
+  .gallery-normal,
+  .gallery-tall {
+    grid-column: auto;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- შემცირებული მოძრაობის პატივისცემა ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-head,
+  .header,
+  .hero-media,
+  .price-item,
+  .gallery-item img,
+  .leader,
+  .booking,
+  .booking select.field-flash {
+    animation: none;
   }
 
   .nav,
@@ -553,32 +1431,82 @@ select:focus-visible {
     opacity: 1;
     transform: none;
   }
-}
 
-
-/* ---------- შემცირებული მოძრაობის პატივისცემა ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .gallery-section:not(.reveal-hidden) .gallery-item img {
+    clip-path: none;
   }
 
-  .nav,
-  .slot,
-  .row,
-  .btn,
-  .reveal {
+  .summary-bar {
+    animation: none;
+  }
+
+  html.theme-ready body,
+  html.theme-ready .header,
+  html.theme-ready .nav,
+  html.theme-ready .photo-placeholder,
+  html.theme-ready .row,
+  html.theme-ready .booking,
+  html.theme-ready .booking input,
+  html.theme-ready .booking select,
+  html.theme-ready .slot,
+  html.theme-ready .btn,
+  html.theme-ready .footer,
+  html.theme-ready .about-section,
+  html.theme-ready .gallery-section,
+  html.theme-ready .faq-section,
+  html.theme-ready .summary-bar {
     transition: none;
   }
 
-  .slot:not(:disabled):active,
-  .row:active,
-  .btn:active {
-    transform: none;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
+}
 
-  .reveal,
-  .reveal.reveal-hidden {
-    opacity: 1;
-    transform: none;
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: revealTheme 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes revealTheme {
+  from {
+    clip-path: circle(0 at calc(100% - 40px) 32px);
   }
+  to {
+    clip-path: circle(150vmax at calc(100% - 40px) 32px);
+  }
+}
+
+.slot:disabled {
+  color: #8f8389;
+  background: #ece7ea;
+  border: 1px solid #d8d0d4;
+  cursor: not-allowed;
+}
+
+.slot.busy {
+  text-decoration: line-through;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #6d6268;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }

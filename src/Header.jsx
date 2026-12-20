@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -26,25 +27,32 @@ export default function Header() {
   return (
     <header className="header">
       <div className="container header-inner">
-        <a href="#" className="logo">ჯიჯი ესთეტიკი</a>
-
-        <button
-          ref={menuBtnRef}
-          type="button"
-          className="menu-btn"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="main-nav"
-        >
-          {open ? "დახურვა" : "მენიუ"}
-        </button>
+        <a href="#" className="logo" aria-label="ჯიჯი ესთეტიკი — მთავარი">
+          <img src="/images/logo.jpg" width="44" height="44" alt="" />
+          <span>ჯიჯი ესთეტიკი</span>
+        </a>
 
         <nav id="main-nav" className={open ? "nav open" : "nav"}>
-          <a href="#prices" onClick={close}>პროცედურები</a>
+          <a href="#prices" onClick={close}>ფასები</a>
           <a href="#booking" onClick={close}>ჩაწერა</a>
-          <a href="#how-it-works" onClick={close}>როგორ მუშაობს</a>
+          <a href="#about" onClick={close}>სალონი</a>
+          <a href="#gallery" onClick={close}>ფოტოები</a>
           <a href="#contact" onClick={close}>კონტაქტი</a>
         </nav>
+
+        <div className="header-controls">
+          <button
+            ref={menuBtnRef}
+            type="button"
+            className="menu-btn"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="main-nav"
+          >
+            {open ? "დახურვა" : "მენიუ"}
+          </button>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
