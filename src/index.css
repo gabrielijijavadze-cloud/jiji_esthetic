@@ -137,6 +137,21 @@ html.dark select:focus-visible {
   font-weight: 500;
 }
 
+.header-booking {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #5b1730;
+  border: 1px solid #5b1730;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
 .menu-btn {
   display: none;
   align-items: center;
@@ -163,6 +178,12 @@ html.dark .logo {
 
 html.dark .menu-btn {
   color: #f1e8ec;
+}
+
+html.dark .header-booking {
+  color: #17111a;
+  background: #d98aa4;
+  border-color: #d98aa4;
 }
 
 .header-controls {
@@ -962,7 +983,7 @@ html.dark .faq-item summary:focus-visible {
 
 /* ---------- FOOTER ---------- */
 .footer {
-  padding: 40px 0;
+  padding: 56px 0 16px;
   color: #f1dde3;
   background: #5b1730;
 }
@@ -1006,6 +1027,48 @@ html.dark .faq-item summary:focus-visible {
   gap: 40px;
 }
 
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.25fr) minmax(220px, 0.75fr) minmax(180px, 0.5fr);
+  align-items: start;
+  gap: 40px;
+  padding-bottom: 36px;
+}
+
+.footer-menu h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.footer-detail {
+  max-width: 360px;
+  line-height: 1.65;
+}
+
+.footer-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 56px;
+  border-top: 1px solid rgba(241, 221, 227, 0.18);
+}
+
+.footer-base p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.footer-base a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .contact-intro h2 {
   margin-bottom: 20px;
 }
@@ -1027,9 +1090,8 @@ html.dark .faq-item summary:focus-visible {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-weight: 500;
+  text-decoration: none;
 }
 
 .footer-nav a {
@@ -1115,6 +1177,15 @@ html.dark .footer a:focus-visible {
     text-underline-offset: 6px;
   }
 
+  .footer a:hover {
+    color: #ffffff;
+  }
+
+  .header-booking:hover {
+    background: #471125;
+    border-color: #471125;
+  }
+
   .row:hover {
     background: #ebe5e8;
   }
@@ -1159,6 +1230,10 @@ html.dark .footer a:focus-visible {
 
 /* ---------- ტელეფონი და პლანშეტი ---------- */
 @media (max-width: 860px) {
+  .header-booking {
+    display: none;
+  }
+
   .menu-btn {
     display: inline-flex;
   }
@@ -1331,9 +1406,13 @@ html.dark .footer a:focus-visible {
     grid-column: auto;
   }
 
-  .contact-layout {
+  .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
+  }
+
+  .footer-menu {
+    grid-column: 1 / -1;
   }
 
   .footer-nav {
@@ -1385,13 +1464,21 @@ html.dark .footer a:focus-visible {
     grid-column: auto;
   }
 
-  .contact-layout {
+  .footer-main {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
   .footer-nav {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-base {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 12px;
   }
 }
 

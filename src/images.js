@@ -13,12 +13,12 @@ export const HERO_PHOTO = {
 };
 
 export const ABOUT_PHOTO = {
-  src: "",
+  src: "/images/about-room.jpg",
   srcSet: "",
   sizes: "(max-width: 860px) calc(100vw - 48px), 480px",
-  width: 960,
-  height: 720,
-  alt: "TODO: აღწერე სპეციალისტის ან კაბინეტის ფოტო",
+  width: 1152,
+  height: 768,
+  alt: "ჯიჯი ესთეტიკის დასუფთავებული სამკურნალო კაბინეტი აპარატებით",
   placeholderTitle: "TODO: სალონის შესახებ — სივრცის ან სპეციალისტის ფოტო",
   placeholderMeta: "960×720 WebP · public/images/about-800.webp",
 };

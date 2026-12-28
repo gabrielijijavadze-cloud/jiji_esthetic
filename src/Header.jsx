@@ -41,6 +41,7 @@ export default function Header() {
         </nav>
 
         <div className="header-controls">
+          <a className="header-booking" href="#booking">ჩაწერა</a>
           <button
             ref={menuBtnRef}
             type="button"
