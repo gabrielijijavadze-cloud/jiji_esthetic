@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle.jsx";
+import { publicImage } from "./images.js";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <a href="#" className="logo" aria-label="ჯიჯი ესთეტიკი — მთავარი">
-          <img src="/images/logo.jpg" width="44" height="44" alt="" />
+          <img src={publicImage("logo.jpg")} width="44" height="44" alt="" />
           <span>ჯიჯი ესთეტიკი</span>
         </a>
 

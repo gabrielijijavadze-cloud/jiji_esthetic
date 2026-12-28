@@ -1,8 +1,11 @@
 // სალონის ფოტოების სია — ფაილები უნდა ჩაიყაროს public/images/ საქაღალდეში WebP ფორმატში.
 // სანამ src ცარიელია (""), გვერდზე ჩანს იმავე ზომის მშვიდი TODO პლეისჰოლდერი, რომ განლაგება არ გადახტეს.
 
+export const publicImage = (filename) =>
+  `${import.meta.env.BASE_URL}images/${filename}`;
+
 export const HERO_PHOTO = {
-  src: "/images/hero-main.jpg",
+  src: publicImage("hero-main.jpg"),
   srcSet: "",
   sizes: "(max-width: 860px) calc(100vw - 48px), 560px",
   width: 720,
@@ -13,7 +16,7 @@ export const HERO_PHOTO = {
 };
 
 export const ABOUT_PHOTO = {
-  src: "/images/about-room.jpg",
+  src: publicImage("about-room.jpg"),
   srcSet: "",
   sizes: "(max-width: 860px) calc(100vw - 48px), 480px",
   width: 1152,
@@ -29,7 +32,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "procedure-1",
     span: "normal",
-    src: "/images/procedure-1.jpg",
+    src: publicImage("procedure-1.jpg"),
     srcSet: "",
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 720,
@@ -40,7 +43,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "procedure-2",
     span: "normal",
-    src: "/images/procedure-2.jpg",
+    src: publicImage("procedure-2.jpg"),
     srcSet: "",
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 720,
@@ -51,7 +54,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "procedure-result-1",
     span: "normal",
-    src: "/images/procedure-result-1.jpg",
+    src: publicImage("procedure-result-1.jpg"),
     srcSet: "",
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 256,
@@ -62,7 +65,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "procedure-result-2",
     span: "normal",
-    src: "/images/procedure-result-2.jpg",
+    src: publicImage("procedure-result-2.jpg"),
     srcSet: "",
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 256,
@@ -73,7 +76,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "procedure-result-3",
     span: "normal",
-    src: "/images/procedure-result-3.jpg",
+    src: publicImage("procedure-result-3.jpg"),
     srcSet: "",
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 256,
