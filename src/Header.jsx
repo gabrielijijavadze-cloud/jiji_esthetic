@@ -29,7 +29,7 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <a href="#" className="logo" aria-label="ჯიჯი ესთეტიკი — მთავარი">
-          <img src={publicImage("logo.jpg")} width="44" height="44" alt="" />
+          <img src={publicImage("logo.jpg")} width="56" height="70" alt="" />
           <span>ჯიჯი ესთეტიკი</span>
         </a>
 
