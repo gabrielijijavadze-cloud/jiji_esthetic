@@ -44,7 +44,7 @@ export default function ThemeToggle() {
       <button
         className="theme-toggle"
         type="button"
-        aria-label={`ჩართე ${theme === "dark" ? "დღე" : "ღამე"} რეჟიმი`}
+        aria-label={`ჩართე ${theme === "dark" ? "დღის" : "ღამის"} რეჟიმი`}
         aria-pressed={theme === "dark"}
         onClick={changeTheme}
       >

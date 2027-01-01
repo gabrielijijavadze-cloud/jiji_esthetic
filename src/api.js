@@ -9,6 +9,28 @@ export async function getBusySlots(day) {
   return (data || []).map((row) => row.slot);
 }
 
+export async function getBookingSchedule(day) {
+  if (!supabase) throw new Error("Supabase is not configured");
+
+  const { data, error } = await supabase.rpc("booking_schedule_for_day", {
+    d: day,
+  });
+
+  if (error) throw error;
+
+  const schedule = Array.isArray(data) ? data[0] : null;
+  const shiftEnd =
+    typeof schedule?.shift_end === "string" &&
+    /^\d{2}:\d{2}$/.test(schedule.shift_end)
+      ? schedule.shift_end
+      : null;
+
+  return {
+    isClosed: schedule?.is_closed === true,
+    shiftEnd,
+  };
+}
+
 export async function sendBooking({ name, phone, service, date, time }) {
   if (!supabase) return { ok: false, reason: "error" };
 

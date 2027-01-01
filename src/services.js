@@ -1,4 +1,9 @@
 // ფასები ერთ სესიას ეხება; კომბინაციის ფასი მოქმედებს ზონების ერთად გაკეთებისას.
+export const WORKING_HOURS = {
+  start: "10:00",
+  end: "19:00",
+};
+
 export const SERVICE_GROUPS = [
   {
     title: "მთლიანი სხეული",
@@ -33,17 +38,12 @@ export const SERVICE_GROUPS = [
 
 export const SERVICES = SERVICE_GROUPS.flatMap((group) => group.items);
 
-export const SLOTS = [
-  "10:00",
-  "11:00",
-  "12:00",
-  "13:00",
-  "14:00",
-  "15:00",
-  "16:00",
-  "17:00",
-  "18:00",
-];
+const firstSlotHour = Number(WORKING_HOURS.start.slice(0, 2));
+const closingHour = Number(WORKING_HOURS.end.slice(0, 2));
+export const SLOTS = Array.from(
+  { length: closingHour - firstSlotHour },
+  (_, index) => `${String(firstSlotHour + index).padStart(2, "0")}:00`
+);
 
 // დატოვებულია backend-ის busySlots prop-ისთვის; რეალური დაკავებული საათები ჯერ არ იკითხება.
 export const DEMO_BUSY_SLOTS = [];
@@ -61,7 +61,7 @@ export const BOOKING_STEPS = [
   {
     number: "2",
     title: "გამოგვიგზავნე მონაცემები",
-    description: "ჩაწერე სახელი და ნომერი, რომ სალონმა შენი ვიზიტი დააკონფირლოს.",
+    description: "მიუთითე სახელი და ტელეფონის ნომერი, რომ სალონმა ვიზიტი დაგიდასტუროს.",
   },
   {
     number: "3",
@@ -84,17 +84,17 @@ export const FAQ_ITEMS = [
   {
     id: "duration",
     question: "რამდენ ხანს გრძელდება ვიზიტი?",
-    answer: "სხეულის მონაკვეთს და კომბინაციას ვადის ინდივიდუალურად ედება. ზუსტი დრო დადასტურდება ჩაწერისთანავე.",
+    answer: "ვიზიტის ხანგრძლივობა შერჩეულ ზონასა და პროცედურაზეა დამოკიდებული. ზუსტ დროს ჩაწერის დადასტურებისას შეგითანხმებთ.",
   },
   {
     id: "preparation",
     question: "როგორ მოვემზადო ვიზიტისთვის?",
-    answer: "მოდი პროცედურის დაწყებამდე რამდენიმე წუთით ადრე. სპეციალისტს აცნობე კანის გრძნობადობას, აქტუალურ შეშუპებას ან სხვა ცვლილებას.",
+    answer: "ვიზიტამდე მომზადებასთან დაკავშირებული კითხვების შემთხვევაში დაგვიკავშირდი: 555 05 05 29.",
   },
   {
     id: "repeat",
     question: "რამდენი ვიზიტი არის საჭირო?",
-    answer: "სიხშირე და ვიზიტების რაოდენობა ინდივიდუალურია. მოგვიანებით ჩაწერაზე გამოიყენე იგივე ნომერი ან დაგვირეკე.",
+    answer: "ვიზიტების საჭირო რაოდენობის შესახებ ზუსტი ინფორმაციისთვის დაგვიკავშირდი: 555 05 05 29.",
   },
 ];
 
@@ -104,5 +104,5 @@ export const CONTACT_INFO = {
   whatsapp: "555050529",
   address: "თამარ მეფის გამზირი 83, 6211 ჩაქვი",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Jiji+aesthetic%2C+Tamar+Mepe+Avenue+83%2C+Chakvi%2C+Georgia",
-  workingHours: "ყოველდღე: 10:00–21:00",
+  workingHours: `ყოველდღე: ${WORKING_HOURS.start}–${WORKING_HOURS.end}`,
 };

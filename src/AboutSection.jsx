@@ -15,9 +15,8 @@ export default function AboutSection() {
         <div className="about-copy">
           <h2 id="about-title">სალონის შესახებ</h2>
           <p>
-            ჯიჯი ესთეტიკი მუშაობს ჩაქვში და გთავაზობთ ლაზერული ეპილაციის
-            პროცედურებს თანამედროვე და ჰიგიენურ გარემოში. კაბინეტი შექმნილია
-            კომფორტული და უსაფრთხო პროცედურისთვის.
+            ჯიჯი ესთეტიკი ჩაქვში ლაზერული ეპილაციის მომსახურებას გთავაზობთ.
+            აირჩიე სასურველი ზონა, დღე და თავისუფალი საათი ონლაინ ჩაწერის ფორმაში.
           </p>
         </div>
 
@@ -40,7 +39,7 @@ export default function AboutSection() {
             >
               <span className="placeholder-title">{ABOUT_PHOTO.placeholderTitle}</span>
               <span className="placeholder-meta">
-                TODO: დაამატე რეალური ფოტო და აღწერა.
+                ფოტო დაემატება.
               </span>
             </div>
           )}
