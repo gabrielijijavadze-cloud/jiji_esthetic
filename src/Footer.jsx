@@ -11,10 +11,10 @@ export default function Footer() {
           <h2>კონტაქტი</h2>
           <strong className="f-name">ჯიჯი ესთეტიკი</strong>
           <p className="footer-detail">
-            {CONTACT_INFO.address || "TODO: დაამატე სალონის მისამართი."}
+            {CONTACT_INFO.address || "მისამართი დასაზუსტებელია."}
           </p>
           <p className="footer-detail">
-            {CONTACT_INFO.workingHours || "TODO: დაამატე სამუშაო საათები."}
+            {CONTACT_INFO.workingHours || "სამუშაო საათები დაზუსტდება."}
           </p>
         </div>
 
@@ -24,17 +24,17 @@ export default function Footer() {
               555 05 05 29
             </a>
           ) : (
-            <p>TODO: დაამატე ტელეფონის ნომერი.</p>
+            <p>ტელეფონის ნომერი ჯერ მითითებული არ არის.</p>
           )}
           {whatsappNumber ? (
             <a href={`https://wa.me/${whatsappNumber}`}>WhatsApp</a>
           ) : (
-            <p>TODO: დაამატე WhatsApp-ის ნომერი.</p>
+            <p>WhatsApp-ის ნომერი ჯერ მითითებული არ არის.</p>
           )}
           {CONTACT_INFO.mapUrl ? (
             <a href={CONTACT_INFO.mapUrl}>რუკაზე ნახვა</a>
           ) : (
-            <p>TODO: დაამატე რუკის ბმული.</p>
+            <p>რუკის ბმული ჯერ მითითებული არ არის.</p>
           )}
         </div>
 
@@ -43,14 +43,36 @@ export default function Footer() {
           <nav className="footer-nav" aria-label="დამატებითი სექციები">
             <a href="#how-it-works">როგორ მუშაობს ჩაწერა</a>
             <a href="#about">სალონის შესახებ</a>
-            <a href="#gallery">ფოტოები</a>
+            <a href="#gallery">შედეგები</a>
             <a href="#faq">ხშირი კითხვები</a>
             <a href="#prices">ფასები</a>
           </nav>
         </div>
       </div>
 
-      <div className="container footer-base" id="privacy-policy">
+      <section
+        id="privacy-policy"
+        className="container privacy-policy"
+        aria-labelledby="privacy-title"
+      >
+        <h2 id="privacy-title">პერსონალური მონაცემების დამუშავება</h2>
+        <p>
+          ჩაწერის ფორმით იგზავნება სახელი, ტელეფონის ნომერი, არჩეული
+          პროცედურა, სასურველი თარიღი და დრო.
+        </p>
+        <p>
+          ეს მონაცემები გამოიყენება ჩაწერის მოთხოვნის დასამუშავებლად და
+          ვიზიტის დასადასტურებლად. ფორმის ინფორმაცია Supabase-ის მონაცემთა
+          ბაზაში იგზავნება.
+        </p>
+        <p className="privacy-confirmation">
+          დასადასტურებელია: მონაცემთა დამუშავებაზე პასუხისმგებელი პირის სახელი,
+          მონაცემების შენახვის ვადა, სხვა პირებთან გაზიარების წესი, მონაცემებზე
+          წვდომისა და წაშლის მოთხოვნის გზა და საკონტაქტო ინფორმაცია.
+        </p>
+      </section>
+
+      <div className="container footer-base">
         <p>© {copyrightYear} ჯიჯი ესთეტიკი</p>
         <a href="#privacy-policy">კონფიდენციალურობის პოლიტიკა</a>
       </div>

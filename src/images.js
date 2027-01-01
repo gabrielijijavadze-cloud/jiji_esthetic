@@ -21,12 +21,12 @@ export const ABOUT_PHOTO = {
   sizes: "(max-width: 860px) calc(100vw - 48px), 480px",
   width: 1152,
   height: 768,
-  alt: "ჯიჯი ესთეტიკის დასუფთავებული სამკურნალო კაბინეტი აპარატებით",
-  placeholderTitle: "TODO: სალონის შესახებ — სივრცის ან სპეციალისტის ფოტო",
-  placeholderMeta: "960×720 WebP · public/images/about-800.webp",
+  alt: "ჯიჯი ესთეტიკის კაბინეტი",
+  placeholderTitle: "სალონის სივრცის ფოტო",
+  placeholderMeta: "სალონის ფოტო დაემატება.",
 };
 
-// გალერეის 7 სლოტი რედაქტორული განლაგებისთვის (1 დიდი + 6 სხვადასხვა ზომის ფოტო)
+// გალერეაში ნაჩვენები ფოტოები
 // შენიშვნა: თუ ფოტოზე კლიენტის სახე ჩანს, აუცილებელია კლიენტის წერილობითი თანხმობა.
 export const GALLERY_PHOTOS = [
   {
@@ -37,8 +37,8 @@ export const GALLERY_PHOTOS = [
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 720,
     height: 1600,
-    alt: "ლაზერული ეპილაციის პროცედურის შედეგი",
-    caption: "სხეულის მოვლა",
+    alt: "სახის არე — გვერდითი ხედი",
+    caption: "სახის არე — პირველი ფოტო",
   },
   {
     id: "procedure-2",
@@ -48,40 +48,7 @@ export const GALLERY_PHOTOS = [
     sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
     width: 720,
     height: 1600,
-    alt: "სახის ეპილაციის პროცედურის შედეგი",
-    caption: "სახის მოვლა",
-  },
-  {
-    id: "procedure-result-1",
-    span: "normal",
-    src: publicImage("procedure-result-1.jpg"),
-    srcSet: "",
-    sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
-    width: 256,
-    height: 768,
-    alt: "ლაზერული ეპილაციის შედეგი — მარცხენა მხარე",
-    caption: "შედეგი — მარცხენა",
-  },
-  {
-    id: "procedure-result-2",
-    span: "normal",
-    src: publicImage("procedure-result-2.jpg"),
-    srcSet: "",
-    sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
-    width: 256,
-    height: 768,
-    alt: "ლაზერული ეპილაციის შედეგი — ცენტრალური ხედიდან",
-    caption: "შედეგი — წინა",
-  },
-  {
-    id: "procedure-result-3",
-    span: "normal",
-    src: publicImage("procedure-result-3.jpg"),
-    srcSet: "",
-    sizes: "(max-width: 860px) calc(100vw - 48px), 360px",
-    width: 256,
-    height: 768,
-    alt: "ლაზერული ეპილაციის შედეგი — მარჯვენა მხარე",
-    caption: "შედეგი — მარჯვენა",
+    alt: "სახის არე — ახლო ხედი",
+    caption: "სახის არე — მეორე ფოტო",
   },
 ];

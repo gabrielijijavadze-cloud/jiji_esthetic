@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { CLOSED_WEEKDAY, SERVICES, SLOTS } from "./services.js";
-import { getBusySlots, sendBooking } from "./api.js";
+import { SERVICES, SLOTS, WORKING_HOURS } from "./services.js";
+import { getBookingSchedule, getBusySlots, sendBooking } from "./api.js";
 import { supabase } from "./supabase.js";
 
 // ადგილობრივი დროით დღევანდელი თარიღის მიღება (toISOString UTC დროს იყენებს და ღამით წინა დღეს აჩვენებს)
@@ -10,14 +10,6 @@ function getLocalToday() {
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
-}
-
-// YYYY-MM-DD სტრიქონს ვშლით რიცხვებად, რომ დროის სარტყელმა დღე არ გადაანაცვლოს
-function isClosedDay(dateString) {
-  if (!dateString) return false;
-  const [year, month, day] = dateString.split("-").map(Number);
-  const pickedDate = new Date(year, month - 1, day);
-  return pickedDate.getDay() === CLOSED_WEEKDAY;
 }
 
 // ვაცილებთ გამოტოვებებს, ტირეებს და არასავალდებულო +995 პრეფიქსს, რომ მხოლოდ 9 ციფრი დაგვრჩეს
@@ -56,9 +48,14 @@ export default function BookingForm({
     website: "",
   });
   const [fieldErrors, setFieldErrors] = useState({});
-  const [dateNote, setDateNote] = useState("");
   const [bookingNotice, setBookingNotice] = useState("");
   const [remoteBusySlots, setRemoteBusySlots] = useState([]);
+  const [daySchedule, setDaySchedule] = useState({
+    day: "",
+    isClosed: false,
+    shiftEnd: null,
+  });
+  const [scheduleLoading, setScheduleLoading] = useState(false);
   const [availabilityLoading, setAvailabilityLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -70,23 +67,26 @@ export default function BookingForm({
   const timeRef = useRef(null);
 
   const today = getLocalToday();
+  const schedule =
+    daySchedule.day === form.date
+      ? daySchedule
+      : { day: form.date, isClosed: false, shiftEnd: null };
   const busySlotsForSelectedDate = [
     ...busySlots,
     ...remoteBusySlots,
   ];
+  const isSlotUnavailable = (slot) =>
+    schedule.isClosed ||
+    (schedule.shiftEnd && slot >= schedule.shiftEnd) ||
+    busySlotsForSelectedDate.includes(slot);
   const hasFreeSlots = SLOTS.some(
-    (slot) => !busySlotsForSelectedDate.includes(slot)
+    (slot) => !isSlotUnavailable(slot)
   );
 
   useEffect(() => {
-    if (!supabase || !form.date || isClosedDay(form.date)) {
-      setRemoteBusySlots([]);
-      setAvailabilityLoading(false);
-      return;
-    }
+    if (!supabase || !form.date) return;
 
     let cancelled = false;
-    setAvailabilityLoading(true);
     getBusySlots(form.date)
       .then((slots) => {
         if (!cancelled) setRemoteBusySlots(slots);
@@ -96,6 +96,28 @@ export default function BookingForm({
       })
       .finally(() => {
         if (!cancelled) setAvailabilityLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [form.date]);
+
+  useEffect(() => {
+    if (!supabase || !form.date) return;
+
+    let cancelled = false;
+    getBookingSchedule(form.date)
+      .then((result) => {
+        if (!cancelled) setDaySchedule({ day: form.date, ...result });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setDaySchedule({ day: form.date, isClosed: false, shiftEnd: null });
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setScheduleLoading(false);
       });
 
     return () => {
@@ -129,17 +151,10 @@ export default function BookingForm({
     const { name, value } = e.target;
 
     if (name === "date") {
-      // სალონი მუშაობს კვირის ყველა დღეს.
-      if (isClosedDay(value)) {
-        setForm({ ...form, date: "", time: "" });
-        setDateNote("ამ დღეს სალონი არ მუშაობს.");
-        setBookingNotice("");
-        clearFieldError("date");
-        return;
-      }
-
-      setDateNote("");
       setForm({ ...form, date: value, time: "" });
+      setDaySchedule({ day: value, isClosed: false, shiftEnd: null });
+      setScheduleLoading(Boolean(value));
+      setAvailabilityLoading(Boolean(value));
       clearFieldError("date");
       setBookingNotice("");
       return;
@@ -165,7 +180,7 @@ export default function BookingForm({
   }
 
   function selectSlot(slot) {
-    if (busySlotsForSelectedDate.includes(slot)) return;
+    if (isSlotUnavailable(slot)) return;
     setForm({ ...form, time: slot });
     clearFieldError("time");
     setBookingNotice("");
@@ -188,15 +203,19 @@ export default function BookingForm({
       errors.service = "აირჩიე პროცედურა სიიდან.";
     }
 
-    if (!form.date || isClosedDay(form.date)) {
+    if (!form.date) {
       errors.date = "აირჩიე სასურველი დღე.";
+    } else if (schedule.isClosed) {
+      errors.date = "დღე დახურულია. აირჩიე სხვა დღე.";
     }
 
     if (SLOTS.length === 0) {
       errors.time = "სამუშაო საათები არ არის ხელმისაწვდომი.";
+    } else if (schedule.isClosed) {
+      errors.time = "დღე დახურულია. აირჩიე სხვა დღე.";
     } else if (!hasFreeSlots) {
       errors.time = "ამ დღეს თავისუფალი საათები არ არის — აირჩიე სხვა დღე.";
-    } else if (!form.time || busySlotsForSelectedDate.includes(form.time)) {
+    } else if (!form.time || isSlotUnavailable(form.time)) {
       errors.time = "აირჩიე თავისუფალი საათი.";
     }
 
@@ -238,6 +257,32 @@ export default function BookingForm({
 
     const cleanedPhone = normalizeGeorgianPhone(form.phone);
     try {
+      let latestSchedule = { isClosed: false, shiftEnd: null };
+      try {
+        latestSchedule = await getBookingSchedule(form.date);
+      } catch {
+        // Failed schedule reads preserve the normal availability.
+      }
+
+      setDaySchedule({ day: form.date, ...latestSchedule });
+
+      if (latestSchedule.isClosed) {
+        setFieldErrors({
+          date: "დღე დახურულია. აირჩიე სხვა დღე.",
+          time: "დღე დახურულია. აირჩიე სხვა დღე.",
+        });
+        setBookingNotice("");
+        return;
+      }
+
+      if (latestSchedule.shiftEnd && form.time >= latestSchedule.shiftEnd) {
+        setFieldErrors({
+          time: `სამუშაო საათები ${latestSchedule.shiftEnd}-ზე სრულდება. აირჩიე უფრო ადრეული დრო.`,
+        });
+        setBookingNotice("");
+        return;
+      }
+
       const result = await sendBooking({
         name: form.name,
         phone: cleanedPhone,
@@ -265,16 +310,16 @@ export default function BookingForm({
         }
       } else if (result.reason === "too_many") {
         setFieldErrors({
-          phone: "ამ ნომრიდან უკვე რამდენიმე მოთხოვნა გაქვს გაგზავნილი. დაგირეკავთ და დაგიდასტურებთ.",
+          phone: "ამ ნომრიდან უკვე რამდენიმე მოთხოვნაა გაგზავნილი. სალონი დაგიკავშირდება.",
         });
       } else {
         setBookingNotice(
-          "ვერ გაიგზავნა. შეამოწმე ინტერნეტი და სცადე ისევ."
+          "მოთხოვნა ვერ გაიგზავნა. შეამოწმე ინტერნეტკავშირი და სცადე თავიდან."
         );
       }
     } catch {
       setBookingNotice(
-        "ვერ გაიგზავნა. შეამოწმე ინტერნეტი და სცადე ისევ."
+        "მოთხოვნა ვერ გაიგზავნა. შეამოწმე ინტერნეტკავშირი და სცადე თავიდან."
       );
     } finally {
       setSending(false);
@@ -393,17 +438,17 @@ export default function BookingForm({
           min={today}
           value={form.date}
           onChange={change}
-          aria-invalid={Boolean(dateNote || fieldErrors.date)}
+          aria-invalid={Boolean(schedule.isClosed || fieldErrors.date)}
           aria-describedby="date-help"
           required
         />
-        {dateNote || fieldErrors.date ? (
+        {schedule.isClosed || fieldErrors.date ? (
           <span id="date-help" className="field-error" role="alert">
-            {dateNote || fieldErrors.date}
+            {schedule.isClosed ? "დღე დახურულია" : fieldErrors.date}
           </span>
         ) : (
           <span id="date-help" className="field-hint">
-            ყოველ დღე, 10:00–18:00
+            სამუშაო საათები: {WORKING_HOURS.start}–{schedule.shiftEnd || WORKING_HOURS.end}
           </span>
         )}
       </label>
@@ -427,25 +472,37 @@ export default function BookingForm({
               ))}
             </div>
           </>
-        ) : availabilityLoading ? (
+        ) : availabilityLoading || scheduleLoading ? (
           <p className="slots-empty" role="status">
             თავისუფალი საათები მოწმდება…
+          </p>
+        ) : schedule.isClosed ? (
+          <p className="slots-empty schedule-closed" role="status">
+            დღე დახურულია
           </p>
         ) : hasFreeSlots ? (
           <div className="slots">
             {SLOTS.map((t) => {
               const isBusy = busySlotsForSelectedDate.includes(t);
-              const isSelected = !isBusy && form.time === t;
+              const isAfterShiftEnd = schedule.shiftEnd && t >= schedule.shiftEnd;
+              const isUnavailable = isBusy || isAfterShiftEnd;
+              const isSelected = !isUnavailable && form.time === t;
 
               return (
                 <button
                   type="button"
                   key={t}
-                  disabled={!form.date || isBusy}
+                  disabled={!form.date || isUnavailable}
                   aria-pressed={isSelected}
-                  aria-label={isBusy ? `${t} — დაკავებულია` : t}
-                  className={
+                  aria-label={
                     isBusy
+                      ? `${t} — დაკავებულია`
+                      : isAfterShiftEnd
+                        ? `${t} — სამუშაო საათები ${schedule.shiftEnd}-ზე სრულდება`
+                        : t
+                  }
+                  className={
+                    isUnavailable
                       ? "slot busy"
                       : isSelected
                         ? "slot on"

@@ -622,6 +622,13 @@ html.dark .row strong {
   border-radius: 6px;
 }
 
+.slots-empty.schedule-closed {
+  color: #5b1730;
+  font-weight: 700;
+  background: #f1dde3;
+  border-color: #d8d0d4;
+}
+
 .btn {
   min-height: 48px;
   padding: 14px 20px;
@@ -694,6 +701,12 @@ html.dark .slot:disabled {
 html.dark .slots-empty {
   color: #b3a3ab;
   background: #211822;
+  border-color: #3a2d3a;
+}
+
+html.dark .slots-empty.schedule-closed {
+  color: #d98aa4;
+  background: #3a2d3a;
   border-color: #3a2d3a;
 }
 
@@ -806,37 +819,6 @@ html.dark .step-num {
 
 .procedure-intro h2 {
   margin-bottom: 8px;
-}
-
-.procedure-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  max-width: 520px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.procedure-facts li {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 12px;
-  color: #5b1730;
-  background: #f1dde3;
-  border: 1px solid #d8d0d4;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.procedure-result {
-  margin: 0 0 24px;
-  font-size: 18px;
-  font-weight: 800;
-  color: #5b1730;
 }
 
 .gallery-layout {
@@ -1032,6 +1014,28 @@ html.dark .faq-item summary:focus-visible {
   align-items: start;
   gap: 40px;
   padding-bottom: 36px;
+}
+
+.privacy-policy {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  border-top: 1px solid rgba(241, 221, 227, 0.18);
+}
+
+.privacy-policy h2 {
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.privacy-policy p {
+  max-width: 75ch;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.privacy-confirmation {
+  font-weight: 700;
 }
 
 .footer-menu h3 {
@@ -1283,7 +1287,7 @@ html.dark .footer a:focus-visible {
   }
 
   .main {
-    padding: 32px 0 64px;
+    padding: 28px 0 48px;
   }
 
   .hero-actions {
@@ -1292,7 +1296,7 @@ html.dark .footer a:focus-visible {
 
   .layout {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 
   .booking {
@@ -1300,13 +1304,13 @@ html.dark .footer a:focus-visible {
   }
 
   .how-it-works {
-    margin-top: 64px;
-    padding-top: 48px;
+    margin-top: 40px;
+    padding-top: 32px;
   }
 
   .steps {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
   }
 
   .footer-inner {
@@ -1439,8 +1443,8 @@ html.dark .footer a:focus-visible {
   .about-section,
   .gallery-section,
   .faq-section {
-    margin-top: 64px;
-    padding: 44px 0;
+    margin-top: 40px;
+    padding: 32px 0;
   }
 
   .about-layout {
@@ -1449,12 +1453,12 @@ html.dark .footer a:focus-visible {
   }
 
   .gallery-layout {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .gallery-item:nth-child(n) {
-    grid-column: 1;
+    grid-column: auto;
   }
 
   .gallery-wide,
@@ -1465,7 +1469,20 @@ html.dark .footer a:focus-visible {
 
   .footer-main {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 22px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .leader {
+    display: none;
+  }
+
+  .privacy-policy {
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 
   .footer-nav {

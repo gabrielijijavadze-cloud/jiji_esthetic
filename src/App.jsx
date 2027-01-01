@@ -68,7 +68,7 @@ export default function App() {
                 </a>
               ) : (
                 <a className="contact-placeholder" href="#contact">
-                  TODO: დაამატე ტელეფონის ნომერი
+                  ტელეფონის ნომერი ჯერ მითითებული არ არის.
                 </a>
               )}
             </div>

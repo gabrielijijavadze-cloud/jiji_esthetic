@@ -14,18 +14,12 @@ export default function GallerySection() {
       <div className="container">
         <div className="procedure-intro">
           <div>
-            <h2 id="gallery-title">ჩაქვი</h2>
+            <h2 id="gallery-title">შედეგები</h2>
             <p className="gallery-note">
-              სამსხივიანი ლაზერული ეპილაციის აპარატი.
+              სამტალღიანი ლაზერული ეპილაციის აპარატი.
             </p>
           </div>
-          <ul className="procedure-facts" aria-label="სერვისის უპირატესობები">
-            <li>გერმანული ტექნოლოგია</li>
-            <li>საუკეთესო გარემო</li>
-            <li>საუკეთესო შედეგი</li>
-          </ul>
         </div>
-        <p className="procedure-result">შედეგი თავად გამოსცადე.</p>
 
         <div className="gallery-layout">
           {GALLERY_PHOTOS.map((photo) => (
@@ -50,7 +44,7 @@ export default function GallerySection() {
                   style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
                 >
                   <span className="placeholder-title">{photo.placeholderTitle}</span>
-                  <span className="placeholder-meta">TODO: რეალური ფოტო</span>
+                  <span className="placeholder-meta">ფოტო დაემატება.</span>
                 </div>
               )}
               {photo.caption && photo.src && (
